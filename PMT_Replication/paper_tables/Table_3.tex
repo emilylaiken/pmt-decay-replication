@@ -1,0 +1,47 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Combined and decomposed decay estimates}
+\label{tab:3}
+
+\begin{tabular}{lcccc}
+\toprule
+& Pre-Decay & \multicolumn{3}{c}{Annual Decay} \\
+\cmidrule(lr){3-5}
+Evaluation Metric
+& Accuracy
+& Combined Decay
+& Model Decay
+& Data Decay \\
+\midrule
+$R^2$ & 0.5311 & -0.0418$^{***}$ & -0.0198$^{***}$ & -0.0172$^{***}$ \\
+ & (0.0272) & (0.0039) & (0.0019) & (0.0019) \\[5pt]
+Spearman & 0.7207 & -0.0206$^{***}$ & -0.0046$^{***}$ & -0.0134$^{***}$ \\
+ & (0.0193) & (0.0022) & (0.0009) & (0.0009) \\[5pt]
+EER/TER(10) & 0.5973 & 0.0139$^{***}$ & 0.0018 & 0.0099$^{***}$ \\
+ & (0.0219) & (0.0028) & (0.0013) & (0.0013) \\[5pt]
+EER/TER(30) & 0.3506 & 0.0139$^{***}$ & 0.0035$^{***}$ & 0.0096$^{***}$ \\
+ & (0.0171) & (0.0016) & (0.0007) & (0.0007) \\[5pt]
+Utility(10) & 0.1954 & -0.0040$^{***}$ & 0.0001 & -0.0033$^{***}$ \\
+ & (0.0186) & (0.0015) & (0.0007) & (0.0007) \\[5pt]
+Utility(30) & 0.4032 & -0.0057$^{***}$ & -0.0011 & -0.0037$^{***}$ \\
+ & (0.0288) & (0.0017) & (0.0009) & (0.0009) \\[5pt]
+Observations & 25 & 67 & 223 & 223 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{minipage}{0.95\textwidth}
+\footnotesize\setstretch{1.0}
+\noindent\emph{Notes}: Estimated
+annual changes in predictive performance from combined decay for PMTs, using our standard OLS decay specification with country and evaluation year fixed effects, as well as decomposition into model decay and data decay rates. Combined decay coefficients are
+estimated via OLS on the subset of observations where model
+and data time gaps are equal. Model decay and data decay
+coefficients are estimated jointly via OLS using all available
+combinations of model and data time gaps, assuming additive
+effects.  Decay is presented alongside average pre-decay PMT accuracy, averaged over all countries and survey waves. Standard errors are reported in
+parentheses. Statistical significance is denoted by
+*** $p<0.01$, ** $p<0.05$, and * $p<0.10$.
+\end{minipage}
+\end{table}

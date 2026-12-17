@@ -1,0 +1,36 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Model decay rates for alternative ML models}
+\label{tab:S6}
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{5}{c}{Pre-Decay Accuracy} & \multicolumn{5}{c}{Annual Model Decay} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+Evaluation Metric & LASSO & OLS & Stepwise & \makecell{Random\\Forest} & \makecell{Gradient\\Boosting} & LASSO & OLS & Stepwise & \makecell{Random\\Forest} & \makecell{Gradient\\Boosting} \\
+\midrule
+$R^2$ & 0.5306 & 0.4592 & 0.4852 & 0.5263 & 0.5542 & -0.0248$^{***}$ & -0.0790 & -0.0443$^{*}$ & -0.0263$^{***}$ & -0.0285$^{***}$ \\
+ & (0.0270) & (0.0414) & (0.0297) & (0.0250) & (0.0254) & (0.0040) & (0.0597) & (0.0251) & (0.0043) & (0.0044) \\[5pt]
+Spearman & 0.7208 & 0.6982 & 0.6940 & 0.7145 & 0.7324 & -0.0067$^{***}$ & -0.0098$^{***}$ & -0.0069$^{***}$ & -0.0065$^{***}$ & -0.0063$^{***}$ \\
+ & (0.0193) & (0.0221) & (0.0207) & (0.0196) & (0.0189) & (0.0016) & (0.0022) & (0.0018) & (0.0016) & (0.0015) \\[5pt]
+TER(10) & 0.5953 & 0.6030 & 0.6111 & 0.5855 & 0.5776 & 0.0033 & 0.0079$^{**}$ & 0.0046$^{**}$ & 0.0035 & 0.0049$^{*}$ \\
+ & (0.0221) & (0.0242) & (0.0225) & (0.0206) & (0.0213) & (0.0023) & (0.0030) & (0.0023) & (0.0025) & (0.0026) \\[5pt]
+TER(30) & 0.3508 & 0.3638 & 0.3683 & 0.3568 & 0.3470 & 0.0045$^{***}$ & 0.0071$^{***}$ & 0.0047$^{***}$ & 0.0045$^{***}$ & 0.0042$^{***}$ \\
+ & (0.0169) & (0.0190) & (0.0181) & (0.0172) & (0.0175) & (0.0013) & (0.0017) & (0.0013) & (0.0013) & (0.0012) \\[5pt]
+Observations & 25 & 25 & 25 & 25 & 25 & 67 & 67 & 67 & 67 & 67 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{minipage}{0.95\textwidth}
+\footnotesize\setstretch{1.0}
+\noindent\emph{Notes}: Estimates of model decay only for different machine learning models, along with average pre-decay predictive accuracy for each model. Model decay use our standard OLS decay specification with country and evaluation year fixed effects. Model decay coefficients are
+estimated via OLS on the subset of observations where model
+and data time gaps are equal. Standard errors
+are reported in parentheses. Statistical significance is
+denoted by *** $p<0.01$, ** $p<0.05$,
+and * $p<0.10$. 
+\end{minipage}
+\end{table}

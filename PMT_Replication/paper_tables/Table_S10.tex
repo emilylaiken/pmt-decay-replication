@@ -1,0 +1,33 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Comparison of Empirical and Synthetic Reassessment Results}
+\label{tab:S10}
+
+\begin{tabular}{lcccc}
+\toprule
+& Pre-Decay & \multicolumn{3}{c}{Annual Combined Decay} \\
+\cmidrule(lr){3-5}
+Evaluation Metric & Accuracy & \makecell{On-demand\\registration} & \makecell{Survey sweep \&\\steady coverage} & Survey sweep \\
+\midrule
+\multicolumn{5}{l}{\textit{EER(10)}} \\
+\quad Observed split-offs & 0.6223 & 0.0928$^{*}$ & 0.0996$^{*}$ & 0.1038$^{*}$ \\
+ & (0.0115) & (0.0317) & (0.0283) & (0.0281) \\
+\quad Synthetic split-offs & 0.6287 & 0.0892$^{*}$ & 0.0966$^{*}$ & 0.1005$^{*}$ \\
+ & (0.0100) & (0.0301) & (0.0288) & (0.0294) \\
+\addlinespace[6pt]
+\multicolumn{5}{l}{\textit{EER(30)}} \\
+\quad Observed split-offs & 0.4152 & 0.0820$^{*}$ & 0.0890 & 0.1012$^{*}$ \\
+ & (0.0181) & (0.0270) & (0.0309) & (0.0304) \\
+\quad Synthetic split-offs & 0.4157 & 0.0834 & 0.0914$^{*}$ & 0.1038$^{*}$ \\
+ & (0.0179) & (0.0297) & (0.0292) & (0.0289) \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{minipage}{0.95\linewidth}
+\footnotesize\setstretch{1.0}
+\noindent\emph{Notes}: Estimated of combined decay in Uganda with the introduction of split-off households that are not captured when social registry data are out-of-date. For each metric, the top row uses observed split-offs (Uganda is the only country where split-off households are carefully tracked between rounds), and the second row uses synthetic split-offs --- simulated by drawing random households from each survey wave, at the same rate as observed split-offs.  Standard errors are shown in parentheses. *** $p<0.01$, ** $p<0.05$, * $p<0.10$.
+\end{minipage}
+\end{table}

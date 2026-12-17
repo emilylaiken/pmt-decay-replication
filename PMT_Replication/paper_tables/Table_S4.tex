@@ -1,0 +1,51 @@
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Combined and decomposed decay estimates with alternative fixed effects specifications}
+\label{tab:S4}
+
+\begin{tabular}{lccccccc}
+\toprule
+& Pre-Decay
+& \multicolumn{3}{c}{No Fixed Effects}
+& \multicolumn{3}{c}{Country $\times$ Evaluation-Year FE} \\
+\cmidrule(lr){3-5}
+\cmidrule(lr){6-8}
+Evaluation Metric
+& Accuracy
+& Combined
+& Model
+& Data
+& Combined
+& Model
+& Data \\
+\midrule
+$R^2$ & 0.5311 & -0.0462$^{***}$ & -0.0279$^{***}$ & -0.0253$^{***}$ & -0.0416$^{***}$ & -0.0196$^{***}$ & -0.0170$^{***}$ \\
+ & (0.0272) & (0.0070) & (0.0040) & (0.0040) & (0.0039) & (0.0019) & (0.0019) \\[5pt]
+Spearman & 0.7207 & -0.0186$^{***}$ & -0.0049$^{*}$ & -0.0137$^{***}$ & -0.0207$^{***}$ & -0.0047$^{***}$ & -0.0135$^{***}$ \\
+ & (0.0193) & (0.0048) & (0.0026) & (0.0026) & (0.0021) & (0.0008) & (0.0008) \\[5pt]
+EER/TER(10) & 0.5973 & 0.0162$^{***}$ & 0.0044$^{*}$ & 0.0125$^{***}$ & 0.0141$^{***}$ & 0.0020$^{**}$ & 0.0101$^{***}$ \\
+ & (0.0219) & (0.0049) & (0.0027) & (0.0027) & (0.0024) & (0.0010) & (0.0010) \\[5pt]
+EER/TER(30) & 0.3506 & 0.0134$^{***}$ & 0.0042$^{*}$ & 0.0103$^{***}$ & 0.0140$^{***}$ & 0.0037$^{***}$ & 0.0098$^{***}$ \\
+ & (0.0171) & (0.0042) & (0.0024) & (0.0024) & (0.0013) & (0.0006) & (0.0006) \\[5pt]
+Utility(10) & 0.1954 & -0.0112$^{**}$ & -0.0058$^{**}$ & -0.0092$^{***}$ & -0.0043$^{***}$ & -0.0001 & -0.0035$^{***}$ \\
+ & (0.0186) & (0.0043) & (0.0023) & (0.0023) & (0.0011) & (0.0005) & (0.0005) \\[5pt]
+Utility(30) & 0.4032 & -0.0164$^{**}$ & -0.0101$^{**}$ & -0.0128$^{***}$ & -0.0059$^{***}$ & -0.0012$^{*}$ & -0.0039$^{***}$ \\
+ & (0.0288) & (0.0069) & (0.0039) & (0.0039) & (0.0008) & (0.0006) & (0.0006) \\[5pt]
+Observations & 25 & 67 & 223 & 223 & 67 & 223 & 223 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{minipage}{0.98\textwidth}
+\footnotesize\setstretch{1.0}
+\noindent\emph{Notes}: Reproduction of the combined decay estimate in Table~\ref{tab:3} using two alternative specifications: no fixed effects (left) and country $\times$ evaluation year fixed effects (right).  Combined decay coefficients are
+estimated via OLS on the subset of observations where model
+and data time gaps are equal. Standard errors
+are reported in parentheses. Statistical significance is
+denoted by *** $p<0.01$, ** $p<0.05$,
+and * $p<0.10$. 
+\end{minipage}
+\end{table}

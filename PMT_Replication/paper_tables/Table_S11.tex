@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Annual Decay in Predictive Performance Across Approaches}
+\label{tab:S11}
+
+\begin{tabular}{lcccc}
+\toprule
+& Pre-Decay & \multicolumn{3}{c}{Annual Combined Decay} \\
+\cmidrule(lr){3-5}
+Evaluation Metric & Accuracy & \makecell{On-demand\\registration} & \makecell{Survey sweep \&\\steady coverage} & Survey sweep \\
+\midrule
+EER(10) & 0.5978 & 0.0138$^{***}$ & 0.0195$^{***}$ & 0.0276$^{***}$ \\
+ & (0.0240) & (0.0037) & (0.0036) & (0.0034) \\[4pt]
+EER(30) & 0.3477 & 0.0134$^{***}$ & 0.0225$^{***}$ & 0.0361$^{***}$ \\
+ & (0.0181) & (0.0026) & (0.0024) & (0.0025) \\[4pt]
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{minipage}{0.95\linewidth}
+\footnotesize\setstretch{1.0}
+\noindent\emph{Notes}: Combined decay estimates across all countries after accounting for register decay in addition to model decay and data decay. Register decay is simulated via synthetic split-offs, using the household growth rates from Table \ref{tab:S9}. Three versions of register decay are simulated: first, decay with on-demand registration (i.e. instantaneous registration of new households in the PMT database); decay with periodic survey sweeps (i.e. new households are only registered during a PMT sweep, but coverage is adjusted each year to account for growing population); and registration via survey sweeps without adjustment to account for household growth. Standard errors are reported in parentheses. Statistical
+significance is denoted by *** $p<0.01$,
+** $p<0.05$, and * $p<0.10$.
+\end{minipage}
+\end{table}
