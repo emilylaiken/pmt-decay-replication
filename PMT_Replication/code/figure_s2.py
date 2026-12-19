@@ -76,6 +76,9 @@ colors = dict(zip(
     models,
     sns.color_palette('Dark2', n_colors=len(models))
 ))
+# CHANGED (2026-12-18): Gradient Boosting's Dark2 green (#66a61e) was hard to
+# tell from OLS's teal; use Dark2's mustard instead.
+colors['Gradient_Boosting'] = '#e6ab02'
 
 sns.set(style='whitegrid', font_scale=1.5)
 

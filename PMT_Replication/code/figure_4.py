@@ -1,6 +1,9 @@
 """
 Figure 4: Utility impacts and utility-optimizing update parameters.
 
+CHANGED (2026-12-18): third column, each policy's percent improvement in
+utility impact over the status quo (100 * (utility / status quo - 1)).
+
 Inputs : output/intermediate/policy_utility.csv  (run policy_simulation.py first)
 Output : output/figures/Figure_4.pdf
 Source : TargetedReassessment.ipynb, cell 19
@@ -74,6 +77,11 @@ strategies = {
 
 coverages = [10, 30]
 
+# CHANGED (2026-12-18): budgets from $100 per household screened (was $10);
+# every Table 4 program is above $100.
+MIN_BUDGET = 100
+MAX_BUDGET = 500
+
 # Visual offsets, in axis units
 UTILITY_OFFSET_FRACTION = 0.006
 
@@ -129,18 +137,19 @@ def plot_step(ax, x, y, color, offset=0, **kwargs):
 # 3. Figure layout
 # ============================================================
 
-fig = plt.figure(figsize=(16, 10))
+fig = plt.figure(figsize=(22, 10))
 
 outer_grid = GridSpec(
     nrows=len(coverages),
-    ncols=2,
+    ncols=3,
     figure=fig,
-    width_ratios=[1.0, 1.30],
-    wspace=0.32,
+    width_ratios=[1.0, 1.15, 1.15],
+    wspace=0.30,
     hspace=0.40,
 )
 
 utility_axes = []
+improvement_axes = []
 model_axes = []
 data_axes = []
 share_axes = []
@@ -152,7 +161,9 @@ share_axes = []
 for i, coverage in enumerate(coverages):
 
     df = (
-        utility.loc[utility["Coverage"] == coverage]
+        utility.loc[(utility["Coverage"] == coverage)
+                    & (utility["Benefit"] >= MIN_BUDGET)
+                    & (utility["Benefit"] <= MAX_BUDGET)]
         .dropna(subset=["Benefit"])
         .sort_values("Benefit")
         .copy()
@@ -200,6 +211,39 @@ for i, coverage in enumerate(coverages):
     )
 
     utility_axes.append(ax_u)
+
+    # --------------------------------------------------------
+    # Third column: improvement over the status quo
+    # --------------------------------------------------------
+
+    ax_g = fig.add_subplot(
+        outer_grid[i, 2],
+        sharex=improvement_axes[0] if i > 0 else None,
+    )
+
+    improvement_axes.append(ax_g)
+
+    status_quo = df["utility_status_quo"].to_numpy(dtype=float)
+
+    ax_g.axhline(
+        0,
+        color=colors["status_quo"],
+        linewidth=1.8,
+        linestyle=(0, (4, 3)),
+        alpha=0.85,
+        zorder=2,
+    )
+
+    for strategy, config in strategies.items():
+        ax_g.plot(
+            x,
+            100 * (df[config["utility"]].to_numpy(dtype=float) / status_quo - 1),
+            color=colors[strategy],
+            linewidth=2.6,
+            alpha=0.96,
+            solid_capstyle="round",
+            zorder=4,
+        )
 
     # --------------------------------------------------------
     # Utility curves
@@ -305,9 +349,14 @@ for i, coverage in enumerate(coverages):
     # Format axes
     # --------------------------------------------------------
 
-    for ax in [ax_u, ax_m, ax_d, ax_s]:
+    for ax in [ax_u, ax_g, ax_m, ax_d, ax_s]:
         simpleaxis(ax)
-        ax.set_xlim(10, 500)
+        ax.set_xlim(MIN_BUDGET, MAX_BUDGET)
+
+    ax_g.yaxis.set_major_formatter(
+        PercentFormatter(xmax=100, decimals=0)
+    )
+    ax_g.set_ylim(bottom=min(0, ax_g.get_ylim()[0]))
 
     ax_u.yaxis.set_major_formatter(
         PercentFormatter(xmax=1, decimals=0)
@@ -362,6 +411,11 @@ for i, coverage in enumerate(coverages):
         fontweight="medium",
     )
 
+    ax_g.set_ylabel(
+        "Improvement over status quo",
+        fontweight="medium",
+    )
+
     ax_m.set_ylabel(
         "Model refresh\n(years)",
         fontsize=10,
@@ -385,6 +439,11 @@ for i, coverage in enumerate(coverages):
             labelpad=10,
         )
 
+        ax_g.set_xlabel(
+            "Annual budget per household screened",
+            labelpad=10,
+        )
+
         ax_s.set_xlabel(
             "Annual budget per household screened",
             labelpad=10,
@@ -392,6 +451,7 @@ for i, coverage in enumerate(coverages):
 
     else:
         ax_u.tick_params(labelbottom=False)
+        ax_g.tick_params(labelbottom=False)
         ax_m.tick_params(labelbottom=False)
         ax_d.tick_params(labelbottom=False)
         ax_s.tick_params(labelbottom=False)
@@ -401,8 +461,8 @@ for i, coverage in enumerate(coverages):
     ax_d.tick_params(labelbottom=False)
 
     # Set consistent budget ticks
-    for ax in [ax_u, ax_m, ax_d, ax_s]:
-        ax.set_xticks([10, 100, 200, 300, 400, 500])
+    for ax in [ax_u, ax_g, ax_m, ax_d, ax_s]:
+        ax.set_xticks([100, 200, 300, 400, 500])
 
 # ============================================================
 # 5. Column headings
@@ -417,6 +477,7 @@ fig.subplots_adjust(
 
 left_pos = model_axes[0].get_position()
 right_pos = utility_axes[0].get_position()
+third_pos = improvement_axes[0].get_position()
 
 fig.text(
     (left_pos.x0 + left_pos.x1) / 2,
@@ -432,6 +493,16 @@ fig.text(
     (right_pos.x0 + right_pos.x1) / 2,
     0.95,
     "Utility under alternative reassessment policies",
+    fontsize=17,
+    fontweight="bold",
+    ha="center",
+    color="#252B30",
+)
+
+fig.text(
+    (third_pos.x0 + third_pos.x1) / 2,
+    0.95,
+    "Improvement over the status quo",
     fontsize=17,
     fontweight="bold",
     ha="center",
