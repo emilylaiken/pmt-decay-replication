@@ -16,7 +16,7 @@ Policies compared
      selected).
   3. Selective reassessment + multi-wave training: as 2, with the Multi-wave
      Lasso model.
-  Status quo: full sweep with M = D = 6.
+  Status quo: full sweep with M = D = 4.
 
 Decay model: one regression for every share x model (Lasso or Multi-wave
 Lasso) x coverage x benefit level, estimating model and data decay together:
@@ -70,7 +70,9 @@ INTERVALS = np.arange(1, 11)                  # refresh every 1..10 years
 update_shares = np.round(np.arange(0.1, 1.01, 0.1), 1)
 benefit_budgets = np.arange(10, 510, 10)  # $10-500 per household screened (gross)
 ADMIN_SHARE = 0.11                            # share of budget spent on administration
-STATUS_QUO = 6                                # model and data refresh, years
+# CHANGED (2026-12-19): 4 years (was 6), close to the 3.7-year average
+# update interval in Guven, Yeachuri and Almenfi (2025).
+STATUS_QUO = 4                                # model and data refresh, years
 
 SELECTIVE_ROOT = Path('TargetedReassessment/selective_only_aggregated/Prediction_PMT')
 SELECTIVE_DIRS = {'Lasso': SELECTIVE_ROOT / 'Lasso',

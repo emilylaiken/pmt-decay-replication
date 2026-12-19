@@ -226,6 +226,67 @@ def label_bubble(ax, x, y, text, size, direction='right', fontsize=11, pad=3):
                 ha=ha, va=va, fontsize=fontsize, zorder=5)
 
 
+def place_bubble_labels(fig, specs, fontsize=11, pad=3,
+                        order=('right', 'left', 'up', 'down',
+                               'upright', 'downright', 'upleft', 'downleft'),
+                        reach=(1.0, 1.5, 2.1)):
+    """Place bubble labels automatically so they overlap no bubble and no other
+    label (CHANGED 2026-12-19: replaces hand-set label positions in Figures S3
+    and S8, which went stale whenever the policies changed).
+
+    specs: list of (ax, x, y, text, size) with marker area `size` in points^2.
+    Call after the layout is final (after tight_layout / subplots_adjust).
+    Each label tries the sides in `order`, first next to its bubble and then
+    further out (`reach`), and takes the first position that is inside the
+    axes and clear of every bubble and every label already placed; if none is,
+    it takes the position with the fewest overlaps.
+    """
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    px_per_pt = fig.dpi / 72.0
+    circles = {}
+    for ax, x, y, _, size in specs:
+        cx, cy = ax.transData.transform((x, y))
+        circles.setdefault(ax, []).append((cx, cy, np.sqrt(size) / 2 * px_per_pt))
+    placed = {}
+
+    def hits(bb, ax):
+        n = 0
+        for cx, cy, r in circles[ax]:
+            nx = min(max(cx, bb.x0), bb.x1)
+            ny = min(max(cy, bb.y0), bb.y1)
+            if (nx - cx) ** 2 + (ny - cy) ** 2 < r ** 2:
+                n += 1
+        n += sum(bb.overlaps(o) for o in placed.get(ax, []))
+        abb = ax.get_window_extent(renderer)
+        if bb.x0 < abb.x0 or bb.x1 > abb.x1 or bb.y0 < abb.y0 or bb.y1 > abb.y1:
+            n += 1
+        return n
+
+    for ax, x, y, text, size in specs:
+        best = None
+        r = np.sqrt(size) / 2 + pad
+        for k in reach:
+            for direction in order:
+                dx, dy, ha, va = _LABEL_DIRS[direction]
+                t = ax.annotate(text, xy=(x, y), xytext=(dx * r * k, dy * r * k),
+                                textcoords='offset points', ha=ha, va=va,
+                                fontsize=fontsize, zorder=5)
+                bb = t.get_window_extent(renderer).expanded(1.04, 1.1)
+                score = hits(bb, ax)
+                if best is None or score < best[0]:
+                    if best is not None:
+                        best[1].remove()
+                    best = (score, t, bb)
+                else:
+                    t.remove()
+                if best[0] == 0:
+                    break
+            if best[0] == 0:
+                break
+        placed.setdefault(ax, []).append(best[2])
+
+
 def model_decay_table(df, group_col, groups, group_labels, metrics, caption, label,
                       notes, row_header='Evaluation Metric', stacked=False,
                       tabcolsep='3.5pt'):

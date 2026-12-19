@@ -88,18 +88,10 @@ for coverage in coverages:
 # 3. Plot
 # ============================================================
 
-# Label placement, set by hand so labels do not overlap bubbles:
-# (coverage, label) -> side of the bubble; anything not listed goes right.
-LABEL_POSITIONS = {
-    (10, '$30-40'): 'up', (10, '$70-90'): 'down', (10, '$100-160'): 'up',
-    (10, '$170-210'): 'right', (10, '$220+'): 'down',
-    (30, '$0-30'): 'up', (30, '$90'): 'up', (30, '$140'): 'left',
-    (30, '$330-370'): 'up', (30, '$380+'): 'down',
-}
-
 sns.set(style='whitegrid', font_scale=1.5)
 fig, ax = plt.subplots(1, len(coverages), figsize=(20, 7))
 ax = ax.flatten()
+label_specs = []   # CHANGED (2026-12-19): labels placed automatically
 
 for c, coverage in enumerate(coverages):
     result = results[coverage].copy()
@@ -110,10 +102,8 @@ for c, coverage in enumerate(coverages):
                dashes=[1, 1], zorder=0)
 
     for _, row in result.iterrows():
-        label_bubble(ax[c], row['Model refresh'], row['Data refresh'], row['Label'],
-                     size=row['Min budget'] * 8,
-                     direction=LABEL_POSITIONS.get((coverage, row['Label']), 'right'),
-                     fontsize=14)
+        label_specs.append((ax[c], row['Model refresh'], row['Data refresh'], row['Label'],
+                            row['Min budget'] * 8))
 
     ax[c].set_title(str(coverage) + '% Coverage', fontsize='large')
     ax[c].set_xlabel('Model recalibration frequency (years)')
@@ -122,5 +112,6 @@ for c, coverage in enumerate(coverages):
     ax[c].set_ylim(0, 11)
 
 plt.tight_layout()
+place_bubble_labels(fig, label_specs, fontsize=14)
 save_figure(plt, 'S3', dpi=300)
 plt.close('all')

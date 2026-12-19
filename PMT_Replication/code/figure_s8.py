@@ -173,15 +173,8 @@ policy_ranges.to_csv(INTERMEDIATE / 'figure_s8_policy_ranges.csv', index=False)
 # 3. Create figure
 # ============================================================
 
-# Label placement, set by hand so labels do not overlap bubbles:
-# (coverage, label) -> side of the bubble; anything not listed goes right.
-LABEL_POSITIONS = {
-    (10, '$90'): 'up', (10, '$110–130'): 'up', (10, '$150–220'): 'up',
-    (10, '$230'): 'up', (10, '$380–460'): 'up', (10, '$750+'): 'down',
-    (30, '$30'): 'up', (30, '$50'): 'up', (30, '$60'): 'up',
-    (30, '$80–90'): 'up', (30, '$120–140'): 'up', (30, '$200–230'): 'up',
-    (30, '$390–470'): 'left', (30, '$480+'): 'down',
-}
+# CHANGED (2026-12-19): labels placed automatically (place_bubble_labels).
+label_specs = []
 
 fig, axes = plt.subplots(
     1, len(coverages),
@@ -234,15 +227,8 @@ for c, coverage in enumerate(coverages):
     # Budget labels
     for _, row in result.iterrows():
 
-        label_bubble(
-            ax,
-            row['Model refresh'],
-            row['Data refresh'],
-            row['Label'],
-            size=row['Min benefit'] * 4,
-            direction=LABEL_POSITIONS.get((coverage, row['Label']), 'right'),
-            fontsize=11
-        )
+        label_specs.append((ax, row['Model refresh'], row['Data refresh'],
+                            row['Label'], row['Min benefit'] * 4))
 
     ax.set_title(
         f'{coverage}% Coverage',
@@ -295,6 +281,8 @@ cbar.set_label(
 # ============================================================
 # 5. Save
 # ============================================================
+
+place_bubble_labels(fig, label_specs, fontsize=11)
 
 plt.savefig(
     FIGURES / 'Figure_S8.pdf',
